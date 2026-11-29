@@ -176,6 +176,7 @@
   <!-- Copy through certain HTML-like markup as-is -->
   <xsl:template match="p|div|a|em|span">
     <xsl:copy>
+      <xsl:copy-of select="@*"/>
       <xsl:apply-templates/>
     </xsl:copy>
   </xsl:template>
