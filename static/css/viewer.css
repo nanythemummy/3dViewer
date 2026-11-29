@@ -1,7 +1,7 @@
 /* font for displaying transliteration */
 @font-face {
   font-family: GentiumPlusW;
-  src: url(/fonts/GentiumPlus-R.woff);
+  src: url(../fonts/GentiumPlus-R.woff);
 }
 
 html {
@@ -21,7 +21,7 @@ nav #control_button{
   float:right;
   background-color: #b7b6b6;
   padding:2%;
-  background: no-repeat  center url("/img/icons/settings.svg");
+  background: no-repeat  center url("../img/icons/settings.svg");
   border:none;
   margin: 0em 1em 0em 1em;
   color: #111827;
