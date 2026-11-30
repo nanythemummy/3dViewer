@@ -1,21 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
 <page dest="horresnet.html">
-  <name>Horresnet (Staatliche Museum zur Aegyptischen Kunst, Munich)</name>
+  <name>Hornisu (Horresnet) (Staatliche Museum zur Aegyptischen Kunst, Munich)</name>
   <creator>Kea Johnston</creator>
-  <model src="${assets}/horresnet/horresnet_new.gltf" dest="models/horresnet_new.gltf">
-    <link name="TextB" ref="TextB"/>
-    <link name="TextCCol1" ref="textCcol1"/>
-    <link name="TextCCol2" ref="textCcol2"/>
-    <link name="TextCCol3" ref="textCcol3"/>
-    <link name="TextDCol1" ref="textDcol1"/>
-    <link name="TextDCol2" ref="textDcol2"/>
-    <link name="TextDCol3" ref="textDcol3"/>
-    <link name="TextDCol4" ref="textDcol4"/>
+  <model src="${assets}/horresnet/horresnet.glb" dest="models/horresnet.glb">
+    <link ref="textDcol1">
+      <region normal="0.916204 -0.113178 0.384397" depth="0.00473111">
+        <pt>0.191917 0.0346542 0.102234</pt>
+        <pt>0.183696 0.0349284 0.118997</pt>
+        <pt>0.1799 -0.00778437 0.115649</pt>
+        <pt>0.17541 -0.0449666 0.114075</pt>
+        <pt>0.172892 -0.0834484 0.110121</pt>
+        <pt>0.172077 -0.0899535 0.110375</pt>
+        <pt>0.180921 -0.0882624 0.0913112</pt>
+        <pt>0.181839 -0.0698846 0.0927196</pt>
+        <pt>0.18425 -0.0319517 0.095284</pt>
+        <pt>0.188106 0.00470505 0.0996591</pt>
+      </region>
+    </link>
+    <link ref="textDcol2">
+      <region normal="0.873811 -0.120581 0.471078" depth="0.00473111">
+        <pt>0.175415 0.0333664 0.138588</pt>
+        <pt>0.183295 0.0342386 0.11949</pt>
+        <pt>0.180703 0.00741182 0.117458</pt>
+        <pt>0.179956 -0.00711556 0.116123</pt>
+        <pt>0.176029 -0.0439814 0.11331</pt>
+        <pt>0.172564 -0.0826465 0.111041</pt>
+        <pt>0.172455 -0.0902252 0.109511</pt>
+        <pt>0.162463 -0.091465 0.128611</pt>
+        <pt>0.164323 -0.0658781 0.129606</pt>
+        <pt>0.166187 -0.0363403 0.131331</pt>
+        <pt>0.169928 -0.00723291 0.133795</pt>
+        <pt>0.173394 0.0181434 0.13617</pt>
+      </region>
+    </link>
+    <link ref="textDcol3">
+      <region normal="0.852958 -0.127373 0.5062" depth="0.00473111">
+        <pt>0.165717 0.0343564 0.15448</pt>
+        <pt>0.171504 0.0339441 0.145294</pt>
+        <pt>0.175809 0.0336838 0.138039</pt>
+        <pt>0.171294 0.00760953 0.135682</pt>
+        <pt>0.167751 -0.0172095 0.133663</pt>
+        <pt>0.165007 -0.0412163 0.132289</pt>
+        <pt>0.164278 -0.0641486 0.129939</pt>
+        <pt>0.162653 -0.0911156 0.12832</pt>
+        <pt>0.152835 -0.0914655 0.145174</pt>
+        <pt>0.155867 -0.0370034 0.148819</pt>
+        <pt>0.159505 -0.00376421 0.151407</pt>
+        <pt>0.16312 0.0200636 0.153394</pt>
+      </region>
+    </link>
+    <link ref="textDcol4">
+      <region normal="0.801987 -0.174325 0.571339" depth="0.00473111">
+        <pt>0.155172 0.0154589 0.163489</pt>
+        <pt>0.153671 0.00668728 0.162712</pt>
+        <pt>0.160899 0.00595061 0.152158</pt>
+        <pt>0.163376 0.0221338 0.153734</pt>
+        <pt>0.16558 0.0335237 0.154411</pt>
+        <pt>0.157419 0.0329183 0.165037</pt>
+        <pt>0.156728 0.0257301 0.164062</pt>
+      </region>
+    </link>
+    <link ref="TextB">
+      <region normal="0.814663 -0.0890108 -0.573063" depth="0.00876375">
+        <pt>0.120252 0.066324 -0.197518</pt>
+        <pt>0.122354 0.0457037 -0.191727</pt>
+        <pt>0.14665 0.0468081 -0.169558</pt>
+        <pt>0.166644 0.0450239 -0.145137</pt>
+        <pt>0.188561 0.0463066 -0.105226</pt>
+        <pt>0.193935 0.0454866 -0.0893581</pt>
+        <pt>0.195824 0.0659109 -0.0907403</pt>
+        <pt>0.165744 0.0685097 -0.152645</pt>
+      </region>
+      <region normal="0.988432 -0.148889 -0.0288934" depth="0.00833813">
+        <pt>0.194849 0.0465199 -0.0866588</pt>
+        <pt>0.197364 0.0697056 -0.0875464</pt>
+        <pt>0.209861 0.0676522 -0.0178516</pt>
+        <pt>0.211363 0.068807 0.028861</pt>
+        <pt>0.201456 0.0645155 0.0903148</pt>
+        <pt>0.1978 0.0474075 0.0911296</pt>
+        <pt>0.207324 0.0448415 0.0287298</pt>
+        <pt>0.204133 0.044361 -0.0418953</pt>
+      </region>
+      <region normal="0.851435 -0.155628 0.500837" depth="0.00531949">
+        <pt>0.197612 0.0463275 0.0910755</pt>
+        <pt>0.20122 0.0658903 0.0919311</pt>
+        <pt>0.1916 0.0646905 0.117858</pt>
+        <pt>0.177628 0.065224 0.141998</pt>
+        <pt>0.163036 0.0633629 0.165841</pt>
+        <pt>0.145618 0.0652021 0.186244</pt>
+        <pt>0.141859 0.0451873 0.185723</pt>
+        <pt>0.169158 0.0442078 0.152418</pt>
+        <pt>0.185895 0.0453175 0.122429</pt>
+      </region>
+      <region normal="0.546246 -0.145875 0.824825" depth="0.00473111">
+        <pt>0.14447 0.064894 0.187331</pt>
+        <pt>0.141777 0.0449166 0.185747</pt>
+        <pt>0.111407 0.0449669 0.209141</pt>
+        <pt>0.0791658 0.0450651 0.227425</pt>
+        <pt>0.0810199 0.0677443 0.230089</pt>
+        <pt>0.119705 0.0653283 0.207306</pt>
+      </region>
+      <region normal="0.291021 -0.164277 0.942507" depth="0.00473111">
+        <pt>0.0326405 0.0661463 0.247894</pt>
+        <pt>0.00741209 0.0668395 0.25341</pt>
+        <pt>0.00418624 0.044627 0.249493</pt>
+        <pt>0.0393603 0.0440117 0.241973</pt>
+        <pt>0.0572713 0.0452324 0.236071</pt>
+        <pt>0.0795849 0.0456245 0.227395</pt>
+        <pt>0.0825844 0.0683576 0.229604</pt>
+        <pt>0.0591004 0.0688334 0.239014</pt>
+      </region>
+    </link>
+    <link ref="textCcol1">
+      <region normal="0.92283 -0.129848 -0.362662" depth="0.00473111">
+        <pt>0.187452 0.0355393 -0.104266</pt>
+        <pt>0.193476 0.035538 -0.0849232</pt>
+        <pt>0.186294 -0.018818 -0.0838972</pt>
+        <pt>0.181464 -0.0556403 -0.0807184</pt>
+        <pt>0.179047 -0.0888537 -0.0788101</pt>
+        <pt>0.171081 -0.0879352 -0.0994306</pt>
+        <pt>0.174144 -0.0535331 -0.100198</pt>
+        <pt>0.179465 -0.0120611 -0.101544</pt>
+      </region>
+    </link>
+    <link ref="textCcol2">
+      <region normal="0.89285 -0.136204 -0.429264" depth="0.00473111">
+        <pt>0.179125 0.0348941 -0.120654</pt>
+        <pt>0.187058 0.0354792 -0.105084</pt>
+        <pt>0.181044 -0.00386626 -0.101365</pt>
+        <pt>0.17519 -0.0464876 -0.0996482</pt>
+        <pt>0.171093 -0.0875816 -0.0994734</pt>
+        <pt>0.161468 -0.0880244 -0.117402</pt>
+        <pt>0.166517 -0.0461926 -0.116933</pt>
+        <pt>0.173826 -0.0034243 -0.118761</pt>
+      </region>
+    </link>
+    <link ref="textCcol3">
+      <region normal="0.85259 -0.135209 -0.504786" depth="0.00473111">
+        <pt>0.170774 0.0352899 -0.135174</pt>
+        <pt>0.178863 0.0355578 -0.121349</pt>
+        <pt>0.176427 0.0185544 -0.120496</pt>
+        <pt>0.17309 -0.00566951 -0.119295</pt>
+        <pt>0.165962 -0.0457702 -0.118019</pt>
+        <pt>0.161478 -0.0880258 -0.117384</pt>
+        <pt>0.152321 -0.086698 -0.133331</pt>
+        <pt>0.157375 -0.0454612 -0.133126</pt>
+        <pt>0.163198 -0.011856 -0.133101</pt>
+        <pt>0.168206 0.0156673 -0.133661</pt>
+      </region>
+    </link>
   </model>
   <description>
     <contents xml:lang="en">
       <p>
-       This coffin belonged to a man named Horresnet, who served as a stolist priest of Min, Horus and Isis of Akhmim during his lifetime. His father, who held the same titles, was named Nesmin. His mother, who is also named, was a sistrum player of Min of Akhmim. Her name was Tasheritmehyt.
+       This coffin belonged to a man named Hornisu, who served as a stolist priest of Min, Horus and Isis of Akhmim during his lifetime. His father, who held the same titles, was named Nesmin. His mother, who is also named, was a sistrum player of Min of Akhmim. Her name was Tasheritmehyt.
       </p>
     </contents>
   </description>
