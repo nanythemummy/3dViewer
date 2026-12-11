@@ -137,21 +137,21 @@ def buildSite(ctx):
     ctx.toolbox.transformSite()
 
 
-def preprocessPage(ctx, page):
-    log.info('Preprocessing page: %s', page)
+def validatePage(ctx, page):
+    log.info('Validating page: %s', page)
     if ctx.config.validate:
         ctx.toolbox.validate(page)
         ctx.toolbox.validateNGSchema(schema=ctx.config.ngpageschema, target=page)
 
 
-def preprocessSite(ctx):
-    log.info('Preprocessing site XML...')
+def validateSite(ctx):
+    log.info('Validating site XML...')
     if ctx.config.validate:
         ctx.toolbox.validate(ctx.config.srcsitexml)
         ctx.toolbox.validateNGSchema(schema=ctx.config.ngsiteschema, target=ctx.config.srcsitexml)
 
     for page in tools.build.site.getSitePages(ctx):
-        preprocessPage(ctx, page)
+        validatePage(ctx, page)
 
 
 def prepareDistDir(ctx):
@@ -186,7 +186,7 @@ def main(args):
     toolbox = tools.build.xmltoolbox.XMLToolbox(config)
     ctx = tools.build.context.Context(config=config, cache=cache, toolbox=toolbox)
     prepareBuildDir(ctx)
-    preprocessSite(ctx)
+    validateSite(ctx)
     prepareDistDir(ctx)
     buildSite(ctx)
     return 0
