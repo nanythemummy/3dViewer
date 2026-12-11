@@ -4,6 +4,11 @@
   src: url(../fonts/GentiumPlus-R.woff);
 }
 
+@font-face {
+  font-family: 'Egyptian Text';
+  src: url(../fonts/eot.woff2);
+}
+
 html {
   height: 100%;
 }
@@ -136,6 +141,14 @@ div.text.selected, div.frag.selected {
 img.hi {
   max-width: 100%;
   height: auto;
+}
+
+/* hieroglyphic Unicode text (requires composable font) */
+.hi {
+  font-family: 'Egyptian Text';
+  font-weight: bold;
+  font-size: x-large;
+  margin:0;
 }
 
 /* transliteration */
