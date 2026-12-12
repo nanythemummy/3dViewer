@@ -226,11 +226,22 @@
     </div>
   </xsl:template>
 
+  <!-- Use the hieroglyphic image by default. Skip when Unicode hieroglyphs
+       are enabled and a suitable Unicode sibling is enabled. -->
   <xsl:template match="himg">
     <div class="hi-container">
       <img class="hi" src="{@dest}"/>
     </div>
   </xsl:template>
+  <xsl:template match="himg[$unicodeHieroglyphs][../hi[@encoding='unicode']]"/>
+
+  <!-- Unicode hieroglyphs: emit only when enabled. -->
+  <xsl:template match="hi[$unicodeHieroglyphs][@encoding='unicode']">
+    <p class="hi">
+      <xsl:apply-templates/>
+    </p>
+  </xsl:template>
+  <xsl:template match="hi"/>
 
   <xsl:template match="contents//al[@encoding='unicode']">
     <span class="al">
@@ -252,6 +263,5 @@
 
   <!-- Not currently used in HTML generation -->
   <xsl:template match="desc"/>
-  <xsl:template match="hi"/>
   <xsl:template match="al[@encoding='mdc']"/>
 </xsl:stylesheet>
