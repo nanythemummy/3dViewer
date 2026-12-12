@@ -21,11 +21,13 @@ import net.sf.saxon.s9api.XsltExecutable;
  * The main tool for building the site HTML.
  */
 public class BuildSite {
+    private Config config;
     private Processor saxon;
     private XsltCompiler compiler;
     private Map<File, Xslt30Transformer> transformers;
 
-    public BuildSite() {
+    public BuildSite(Config config) {
+        this.config = config;
         this.saxon = new Processor(false);
         this.compiler = saxon.newXsltCompiler();
         this.transformers = new HashMap<>();
@@ -89,7 +91,8 @@ public class BuildSite {
      * @throws SaxonApiException if either the pipeline construction or
      *    transformation fails.
      */
-    private void transform(File stylesheetPath, File srcPath, File destPath) throws SaxonApiException {
+    private void transform(File stylesheetPath, File srcPath, File destPath)
+        throws SaxonApiException {
         Source src = makeXmlSource(srcPath);
         Destination dest = makeHtmlSink(destPath);
         Xslt30Transformer transformer = makeTransformer(stylesheetPath);
@@ -97,17 +100,31 @@ public class BuildSite {
         transformer.transform(src, dest);
     }
 
+    private static Map<String, String> getCommandLineParams(String[] args) {
+        Map<String, String> params = new HashMap<String, String>();
+        for (String arg: args) {
+            String[] kvPair = arg.split("=", 2);
+            if (kvPair.length == 2) {
+                params.put(kvPair[0], kvPair[1]);
+            }
+        }
+        return params;
+    }
+
     static public void main(String[] args) {
         Config config = null;
         try {
+            // Static config comes from a config file.
             config = Config.loadFromFile(new File("build_config.xml"));
+            // Some config options may be overridden from the command line.
+            config.loadFromCommandLine(getCommandLineParams(args));
         } catch (ConfigException e) {
             e.printStackTrace();
             System.exit(1);
         }
 
         // Generate index.html
-        BuildSite build = new BuildSite();
+        BuildSite build = new BuildSite(config);
         try {
             build.transform(config.site2html, config.buildsitexml, config.distindexhtml);
         } catch (SaxonApiException e) {
