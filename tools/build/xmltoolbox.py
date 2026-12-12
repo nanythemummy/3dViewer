@@ -14,6 +14,7 @@ class XMLToolbox:
         self.verbose = config.verbose
         self.stylesheetdir = config.stylesheetdir
         self.verbose = config.verbose
+        self.unicodehieroglyphs = config.unicodehieroglyphs
         self.java = config.javapath
         self.saxon = config.saxonjarpath
         self.xmlstarlet = config.xmlstarletpath
@@ -22,11 +23,13 @@ class XMLToolbox:
     def transformSite(self):
         """Use a Java tool to transform all the site and page XML to HTML.
 
-        We're using our own tool to run all of the XSLT processing in one
-        program run, for much better performance than if we ran them through
-        the Saxon CLI one at a time.
+        We're using a custom-built Java tool to run all of the XSLT processing
+        in one shot, which gives us WAY better performance than if we
+        ran them through the Saxon CLI, one Java execution per page.
         """
         cmd = [self.java, '-jar', self.buildsite]
+        if self.unicodehieroglyphs:
+            cmd.append('unicodeHieroglyphs=true')
         subprocess.run(cmd, check=True)
 
     def validateSchema(self, schema, target):
@@ -39,7 +42,7 @@ class XMLToolbox:
         subprocess.run([self.xmlstarlet, 'val', '-q', '-e', '-s', schema, target], check=True)
 
     def validateNGSchema(self, schema, target):
-        """Use a RelaxNG schema to validate an XML file.
+        """Use a RelaxNG schema to validate an XML file against its schema.
 
         We use XML Starlet for this.
         """

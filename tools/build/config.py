@@ -17,6 +17,7 @@ class Config:
     javapath: str
     validate: bool
     verbose: bool
+    unicodehieroglyphs: bool
 
     stylesheetdir: str
     saxonjarpath: str
@@ -91,6 +92,9 @@ def getConfig(args) -> Config:
     parser.add_argument('--xmlstarletpath', help='location of XML Starlet, used for XML Include/Schema processing')
     parser.add_argument('--javapath', help='Location of Java runtime command, used for XSLT')
     parser.add_argument('--no-val', dest='validate', action='store_false', help='Skip XML validation step', default=True)
+    parser.add_argument(
+        '--unicode-hieroglyphs', dest='unicodehieroglyphs', action='store_true',
+        help='Emit hieroglyphs as Unicode text where possible (experimental)')
     parser.add_argument('-v', '--verbose', dest='verbose', action='store_true', help='Verbose output')
 
     ns = parser.parse_args(args[1:])
