@@ -6,7 +6,7 @@
     <builddir>build</builddir>
     <distdir>dist</distdir>
     <staticdir>static</staticdir>
-    <buildsitejarpath>tools/buildSite-0.0.3-SNAPSHOT.jar</buildsitejarpath>
+    <buildsitejarpath>tools/buildSite-0.0.4-SNAPSHOT.jar</buildsitejarpath>
     <saxonjarpath>vendor/saxon-he-12.3/saxon-he-12.3.jar</saxonjarpath>
     <vendordir>vendor</vendordir>
     <stylesheetdir>tools/xslt</stylesheetdir>
@@ -31,6 +31,6 @@
     <build_tools_dir>build/tools</build_tools_dir>
     <build_java_dir>build/tools/java</build_java_dir>
     <javac_classpath>tools/java:vendor/saxon-he-12.3/saxon-he-12.3.jar</javac_classpath>
-    <build_buildsite_jar>build/tools/buildSite-0.0.3-SNAPSHOT.jar</build_buildsite_jar>
+    <build_buildsite_jar>build/tools/buildSite-0.0.4-SNAPSHOT.jar</build_buildsite_jar>
   </buildJar>
 </buildConfig>
