@@ -164,7 +164,7 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template match="description" mode="codegen">
+  <xsl:template match="description">
     <h2>Description</h2>
     <xsl:apply-templates/>
   </xsl:template>
