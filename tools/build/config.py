@@ -2,6 +2,7 @@ import argparse
 import logging
 import os
 import shutil
+import typing
 import xml.etree.ElementTree as ET
 
 log = logging.getLogger(__name__)
@@ -18,7 +19,7 @@ class Config:
     javapath: str
     validate: bool
     verbose: bool
-    unicodehieroglyphs: bool
+    unicodeHieroglyphs: bool
 
     stylesheetdir: str
     saxonjarpath: str
@@ -30,9 +31,34 @@ class Config:
     distsitexml: str
 
     def loadSection(self, doc: ET.Element, section_tag: str):
+        """Load settings from a section of the config XML.
+
+        Values are converted according to the type annotations on this class
+        (and subclasses); unannotated settings are kept as strings.
+        """
+        hints = typing.get_type_hints(type(self))
         section = doc.find(section_tag)
         for e in section:
-            setattr(self, e.tag, e.text.strip())
+            text = e.text.strip()
+            if hints.get(e.tag) is bool:
+                value = parseBoolean(text, e.tag)
+            else:
+                value = text
+            setattr(self, e.tag, value)
+
+
+class ConfigError(Exception):
+    pass
+
+
+def parseBoolean(text: str, name: str) -> bool:
+    """Parse a boolean config value. Matches buildSite's Config.parseBoolean."""
+    lowered = text.lower()
+    if lowered in ('true', 'yes'):
+        return True
+    if lowered in ('false', 'no'):
+        return False
+    raise ConfigError(f'Expected boolean for {name}, got: `{text}`')
 
 
 class NoSuchTool(Exception):
@@ -94,12 +120,15 @@ def getConfig(args) -> Config:
     parser.add_argument('--javapath', help='Location of Java runtime command, used for XSLT')
     parser.add_argument('--no-val', dest='validate', action='store_false', help='Skip XML validation step', default=True)
     parser.add_argument(
-        '--unicode-hieroglyphs', dest='unicodehieroglyphs', action='store_true',
+        '--unicode-hieroglyphs', dest='unicodeHieroglyphs', action='store_true', default=None,
         help='Emit hieroglyphs as Unicode text where possible (experimental)')
     parser.add_argument('-v', '--verbose', dest='verbose', action='store_true', help='Verbose output')
 
     ns = parser.parse_args(args[1:])
-    config = loadConfigFromFile('build_config.xml')
+    try:
+        config = loadConfigFromFile('build_config.xml')
+    except ConfigError as e:
+        parser.error(f'build_config.xml: {e}')
     for k, v in vars(ns).items():
         if v is not None:
             setattr(config, k, v)

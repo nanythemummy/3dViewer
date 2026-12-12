@@ -14,7 +14,7 @@ class XMLToolbox:
         self.verbose = config.verbose
         self.stylesheetdir = config.stylesheetdir
         self.verbose = config.verbose
-        self.unicodehieroglyphs = config.unicodehieroglyphs
+        self.unicodeHieroglyphs = config.unicodeHieroglyphs
         self.java = config.javapath
         self.saxon = config.saxonjarpath
         self.xmlstarlet = config.xmlstarletpath
@@ -28,7 +28,7 @@ class XMLToolbox:
         ran them through the Saxon CLI, one Java execution per page.
         """
         cmd = [self.java, '-jar', self.buildsite]
-        if self.unicodehieroglyphs:
+        if self.unicodeHieroglyphs:
             cmd.append('unicodeHieroglyphs=true')
         subprocess.run(cmd, check=True)
 

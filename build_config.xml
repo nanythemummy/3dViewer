@@ -20,7 +20,7 @@
     <distindexhtml>dist/index.html</distindexhtml>
     <site2html>tools/xslt/site2html.xsl</site2html>
     <page2html>tools/xslt/page2html.xsl</page2html>
-    <unicodehieroglyphs>false</unicodehieroglyphs>
+    <unicodeHieroglyphs>false</unicodeHieroglyphs>
   </site>
 
   <buildJar>
