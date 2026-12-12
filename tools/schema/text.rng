@@ -263,12 +263,12 @@
     </ann:documentation>
 
     <define name="hieroglyphic-text-elements">
-      <group>
+      <interleave>
         <ref name="himg"/>
         <zeroOrMore><ref name="hi"/></zeroOrMore>
         <zeroOrMore><ref name="al"/></zeroOrMore>
         <zeroOrMore><ref name="tr"/></zeroOrMore>
-      </group>
+      </interleave>
     </define>
 
     <define name="himg">
