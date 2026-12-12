@@ -1,11 +1,9 @@
 package edu.berkeley._3dcoffins;
 
 import java.io.File;
-import java.util.AbstractMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import javax.xml.transform.Source;
 import javax.xml.transform.stream.StreamSource;
 import net.sf.saxon.s9api.Destination;
@@ -54,12 +52,12 @@ public class BuildSite {
      * Configure extra parameters to pass to the XSLT template
      * (see <xsl:param> declarations in the XSLT templates).
      */
-    private Map<String, String> makeParameters() {
-        Map<String, String> map = new HashMap<>();
-        File buildDir = new File("build");
-        File distDir = new File("dist");
-        map.put("srcdir", buildDir.getAbsolutePath());
-        map.put("destdir", buildDir.getAbsolutePath());
+    private Map<QName, XdmValue> makeParameters() {
+        Map<QName, XdmValue> map = new HashMap<>();
+        String buildDir = config.builddir.getAbsolutePath();
+        String distDir = config.distdir.getAbsolutePath();
+        map.put(new QName("srcdir"), new XdmAtomicValue(buildDir));
+        map.put(new QName("destdir"), new XdmAtomicValue(distDir));
         return map;
     }
 
@@ -78,19 +76,7 @@ public class BuildSite {
         XsltExecutable stylesheet = compiler.compile(new StreamSource(stylesheetPath));
         transformer = stylesheet.load30();
 
-        /*
-         * The Saxon API interface for parameters is a bit unwieldly,
-         * so I start with a simple String->String map, and
-         * do some magic to transform it into the clunkier
-         * QName -> <T extends XdmValue> map that is required by Saxon.
-         */
-        Map<String, String> params = makeParameters();
-        Map<QName, XdmValue> stylesheetParams = params.entrySet().stream()
-            .map(e -> new AbstractMap.SimpleEntry<QName, XdmValue>(
-                new QName(e.getKey()), new XdmAtomicValue(e.getValue())
-                ))
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
+        Map<QName, XdmValue> stylesheetParams = makeParameters();
         transformer.setStylesheetParameters(stylesheetParams);
         transformers.put(stylesheetPath, transformer);
         return transformer;
@@ -122,7 +108,6 @@ public class BuildSite {
 
         // Generate index.html
         BuildSite build = new BuildSite();
-        Map<String, String> params = build.makeParameters();
         try {
             build.transform(config.site2html, config.buildsitexml, config.distindexhtml);
         } catch (SaxonApiException e) {
