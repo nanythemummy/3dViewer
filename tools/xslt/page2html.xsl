@@ -11,6 +11,7 @@
   <xsl:param name="verbose" as="xs:boolean" required="no">false</xsl:param>
   <xsl:param name="srcdir" as="xs:string" required="yes"/>
   <xsl:param name="destdir" as="xs:string" required="yes"/>
+  <xsl:param name="unicodeHieroglyphs" as="xs:boolean" required="no">false</xsl:param>
 
   <xsl:template match="page">
     <html>

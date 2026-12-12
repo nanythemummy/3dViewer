@@ -60,6 +60,10 @@ public class BuildSite {
         String distDir = config.distdir.getAbsolutePath();
         map.put(new QName("srcdir"), new XdmAtomicValue(buildDir));
         map.put(new QName("destdir"), new XdmAtomicValue(distDir));
+        map.put(
+            new QName("unicodeHieroglyphs"),
+            new XdmAtomicValue(config.unicodeHieroglyphs)
+        );
         return map;
     }
 

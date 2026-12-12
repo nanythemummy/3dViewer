@@ -2,6 +2,7 @@ package edu.berkeley._3dcoffins;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Locale;
 import java.util.Map;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -22,6 +23,7 @@ public class Config {
     public File distindexhtml;
     public File site2html;
     public File page2html;
+    public boolean unicodeHieroglyphs;
 
     /**
      * Find the one and only descendent element with the given name.
@@ -67,6 +69,22 @@ public class Config {
         return new File(elem.getTextContent().trim());
     }
 
+    static private boolean parseBoolean(String text) throws ConfigException {
+        text = text.toLowerCase(Locale.ROOT);
+        if (text.equals("true") || text.equals("yes")) {
+            return true;
+        }
+        if (text.equals("false") || text.equals("no")) {
+            return false;
+        }
+        throw new ConfigException("Expected boolean, got: `" + text + "`");
+    }
+
+    static boolean getSubelementAsBoolean(Element node, String tagName) throws ConfigException {
+        Element elem = Config.getSubelementByTagName(node, tagName);
+        return parseBoolean(elem.getTextContent().trim());
+    }
+
     /**
      * Load the config from an XML file.
      */
@@ -93,10 +111,25 @@ public class Config {
         config.distindexhtml = Config.getSubelementAsFile(site, "distindexhtml");
         config.site2html = Config.getSubelementAsFile(site, "site2html");
         config.page2html = Config.getSubelementAsFile(site, "page2html");
+        config.unicodeHieroglyphs = Config.getSubelementAsBoolean(
+            site, "unicodeHieroglyphs");
         return config;
     }
 
+    static Boolean getFromMapAsBoolean(Map<String, String> params, String tagName)
+            throws ConfigException {
+        String value = params.get(tagName);
+        if (value == null) {
+            return null;
+        }
+        return parseBoolean(value);
+    }
+
     void loadFromCommandLine(Map<String, String> commandLineParams) throws ConfigException {
-        // nothing yet
+        Boolean _unicodeHieroglyphs = getFromMapAsBoolean(
+            commandLineParams, "unicodeHieroglyphs");
+        if (_unicodeHieroglyphs != null) {
+            unicodeHieroglyphs = _unicodeHieroglyphs;
+        }
     }
 }
