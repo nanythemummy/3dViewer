@@ -29,28 +29,6 @@ class XMLToolbox:
         cmd = [self.java, '-jar', self.buildsite]
         subprocess.run(cmd, check=True)
 
-    def transform(self, stylesheet, src, dest, includes=False):
-        """Use XSLT to transform one input file to an output file.
-
-        Note that XSLT enables additional output to be written on the side.
-
-        We use the Saxon XSLT processor, which supports the latest and greatest
-        version of XSLT. If includes=True, we splice in XIncludes if they are present.
-        """
-        description = stylesheet
-        if includes:
-            description += ', with XIncludes'
-        log.debug('Transform: %s -> (%s) -> %s', src, description, dest)
-        cmd = ['java', '-jar', 'tools/saxon-he-12.3.jar', '-xsl:' + stylesheet, '-s:' + src, '-o:' + dest]
-        if includes:
-            cmd.append('-xi')
-        if self.verbose:
-            cmd.append('verbose=true')
-        destdir = os.path.dirname(dest)
-        if destdir:
-            cmd.append('destdir=' + destdir)
-        subprocess.run(cmd, check=True)
-
     def validateSchema(self, schema, target):
         """Use XML Schema to validate an XML file.
 
