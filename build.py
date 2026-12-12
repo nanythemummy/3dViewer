@@ -59,8 +59,44 @@ def copyStaticDirectoryAssets(ctx):
             shutil.copy(src, dest)
 
 
+# Third-party files from the vendor directory that the site needs at runtime.
+# Each entry maps a path under the vendor directory to a path under the dist
+# directory. Directories are copied recursively. License files are shipped
+# alongside the code/fonts they cover.
+VENDORED_SITE_ASSETS = [
+    # three.js
+    ('threejs/three.min.js', 'js/three.min.js'),
+    ('threejs/loaders', 'js/loaders'),
+    ('threejs/controls', 'js/controls'),
+    ('threejs/LICENSE.txt', 'js/three.js-LICENSE.txt'),
+
+    # Gentium Plus (transliteration font)
+    ('fonts/GentiumPlus/GentiumPlus-R.woff', 'fonts/GentiumPlus-R.woff'),
+    ('fonts/GentiumPlus/GentiumPlus-I.woff', 'fonts/GentiumPlus-I.woff'),
+    ('fonts/GentiumPlus/LICENSE.txt', 'fonts/GentiumPlus-LICENSE.txt'),
+
+    # Egyptian Text (Unicode hieroglyph font)
+    ('fonts/Egyptian Text/eot.woff2', 'fonts/eot.woff2'),
+    ('fonts/Egyptian Text/LICENSE.txt', 'fonts/eot-LICENSE.txt'),
+]
+
+
+def copyVendoredAssets(ctx):
+    log.info('Copying vendored third-party assets...')
+    for srcrel, destrel in VENDORED_SITE_ASSETS:
+        src = os.path.join(ctx.config.vendordir, srcrel)
+        dest = os.path.join(ctx.config.distdir, destrel)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        log.debug('Copying vendored asset: %s -> %s', src, dest)
+        if os.path.isdir(src):
+            shutil.copytree(src, dest, dirs_exist_ok=True)
+        else:
+            shutil.copy(src, dest)
+
+
 def copySourceDirectoryJavascript(ctx):
     log.info('Copying first-party Javascript sources...')
+    os.makedirs(os.path.join(ctx.config.distdir, 'js'), exist_ok=True)
     for entry in os.listdir(ctx.config.sourcedir):
         if os.path.splitext(entry)[-1] != '.js':
             continue
@@ -92,7 +128,11 @@ def copyAssets(ctx):
     # the static directory.
     copyStaticDirectoryAssets(ctx)
 
-    # There may be several first party javascript files in the dist directory.
+    # Third-party Javascript libraries and web fonts live in the vendor
+    # directory, alongside their licenses.
+    copyVendoredAssets(ctx)
+
+    # There may be several first-party javascript files in the dist directory.
     # Scoop those up and copy them over.
     copySourceDirectoryJavascript(ctx)
 

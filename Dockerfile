@@ -10,6 +10,7 @@ RUN pip install -U pip && pip install --no-cache-dir -r requirements.txt
 COPY assets /home/assets
 COPY src /home/src
 COPY static /home/static
+COPY vendor /home/vendor
 COPY tools /home/tools
 COPY *.py /home/
 

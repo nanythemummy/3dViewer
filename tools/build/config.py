@@ -13,6 +13,7 @@ class Config:
     distdir: str
     sourcedir: str
     staticdir: str
+    vendordir: str
     xmlstarletpath: str
     javapath: str
     validate: bool

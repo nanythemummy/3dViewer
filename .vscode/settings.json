@@ -3,6 +3,6 @@
     "java.format.settings.url": "eclipse-formatter.xml",
     "java.project.referencedLibraries": [
         "lib/**/*.jar",
-        "tools/saxon-he-12.3.jar"
+        "vendor/**/*.jar"
     ]
 }
