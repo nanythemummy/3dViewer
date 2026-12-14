@@ -45,7 +45,7 @@ class NoSuchTool(Exception):
         elif self.toolname in ['java', 'javac', 'jar']:
             return 'Java not found. Install OpenJDK with Homebrew or specify the location of the Java runtime using --javapath.'
         else:
-            return f'Required tool {e.toolname} not found.'
+            return f'Required tool {self.toolname} not found.'
 
 
 def resolveToolLocation(config: Config, locationkey: str, toolname: str):
@@ -59,7 +59,7 @@ def resolveToolLocation(config: Config, locationkey: str, toolname: str):
     if not toolpath or not os.path.exists(toolpath):
         toolpath = shutil.which(toolname)
         if not toolpath:
-            raise NoSuchTool()
+            raise NoSuchTool(toolname)
         setattr(config, locationkey, toolpath)
 
 
