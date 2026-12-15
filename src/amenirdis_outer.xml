@@ -34,8 +34,10 @@
   <texts>
     <text id="text1">
       <desc>center column lid</desc>
+      <hi xml:lang="egy-Egyp" encoding="unicode">𓏙𓇓𓊵𓐰𓏏𓐱𓊪𓈖𓁹𓐰𓊨𓐱𓀭𓊃𓐰𓎡𓐰𓂋𓎟𓈙𓐰𓇾𓊭𓂞𓐰𓆑𓉓𓃾𓐰𓅿𓌢𓊹𓍿𓐰𓂋𓐰𓏧𓏁𓈗𓇋𓂋𓐰𓊪W59𓏉𓐍𓐱𓏏𓐰𓎟𓄤𓆑𓐰𓂋
+𓈖𓂓𓏤𓐰𓈖𓎛𓎿𓋴𓄚𓐰𓈖𓉐𓐱𓏤𓈖𓇋𓏠𓐰𓈖𓁹𓐰𓂞𓏏𓐰𓊃𓁘𓏏𓐰𓏏𓌨𓐰𓂋𓎛𓈖𓊨𓏏𓐰𓉐𓐙𓇋𓅱𓆑𓐰𓉻𓍯𓀀</hi>
       <himg src="${assets}/amenirdis_outer/texts/amenirdis-outer-full.svg" dest="img/amenirdis-outer-full.svg"/>
-      <al encoding="mdc">
+      <al xml:lang="egy-Latn" encoding="mdc">
         Htp di nsw.t n wsir-skr nb ST(y.t)<fnref num="1"/> di=f pr.t-xrw tA irp kA(.w) Apd(.w) snTr qbH mw irp x.t nb(.t) nfr(.t) N kA n Hsy(.t) Xnw n Imn imn-ir-di=s.t {t}&lt;sA&gt;.t Xry-Hb.t n s.t mAa.t iw=f-aA-w<fnref num="2"/>
       </al>
       <tr xml:lang="en">

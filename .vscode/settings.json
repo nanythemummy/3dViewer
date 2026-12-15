@@ -1,3 +1,8 @@
 {
-    "python.pythonPath": "3dvenv/bin/python3.7"
+    "python.pythonPath": "3dvenv/bin/python3.7",
+    "java.format.settings.url": "eclipse-formatter.xml",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "vendor/**/*.jar"
+    ]
 }

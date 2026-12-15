@@ -47,7 +47,7 @@ def mdcToUnicode(string, q_kopf=True):
     # LOWER CASE YOD
     # original: egy_yod = djed.replace("\u0069", "\u0069" + "\u0486")  # i -> i҆
     egy_yod = djed.replace("\u0069", "\u1ec9")  # i -> ỉ
-    # END LOWEr CASE YOD
+    # END LOWER CASE YOD
     equal = egy_yod.replace("\u003d", "\u2e17")  # = -> ⸗
     left_brackets = equal.replace("\u003c", "\u2329")  # < -> 〈
     right_brackets = left_brackets.replace("\u003e", "\u232a")  # > -> 〉

@@ -11,6 +11,7 @@
   <xsl:param name="verbose" as="xs:boolean" required="no">false</xsl:param>
   <xsl:param name="srcdir" as="xs:string" required="yes"/>
   <xsl:param name="destdir" as="xs:string" required="yes"/>
+  <xsl:param name="unicodeHieroglyphs" as="xs:boolean" required="no">false</xsl:param>
 
   <xsl:template match="page">
     <html>
@@ -164,7 +165,7 @@
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template match="description" mode="codegen">
+  <xsl:template match="description">
     <h2>Description</h2>
     <xsl:apply-templates/>
   </xsl:template>
@@ -225,11 +226,22 @@
     </div>
   </xsl:template>
 
+  <!-- Use the hieroglyphic image by default. Skip when Unicode hieroglyphs
+       are enabled and a suitable Unicode sibling is enabled. -->
   <xsl:template match="himg">
     <div class="hi-container">
       <img class="hi" src="{@dest}"/>
     </div>
   </xsl:template>
+  <xsl:template match="himg[$unicodeHieroglyphs][../hi[@encoding='unicode']]"/>
+
+  <!-- Unicode hieroglyphs: emit only when enabled. -->
+  <xsl:template match="hi[$unicodeHieroglyphs][@encoding='unicode']">
+    <p class="hi">
+      <xsl:apply-templates/>
+    </p>
+  </xsl:template>
+  <xsl:template match="hi"/>
 
   <xsl:template match="contents//al[@encoding='unicode']">
     <span class="al">
@@ -251,6 +263,5 @@
 
   <!-- Not currently used in HTML generation -->
   <xsl:template match="desc"/>
-  <xsl:template match="hi"/>
   <xsl:template match="al[@encoding='mdc']"/>
 </xsl:stylesheet>

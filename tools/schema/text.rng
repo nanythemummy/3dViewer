@@ -263,12 +263,12 @@
     </ann:documentation>
 
     <define name="hieroglyphic-text-elements">
-      <group>
+      <interleave>
         <ref name="himg"/>
         <zeroOrMore><ref name="hi"/></zeroOrMore>
         <zeroOrMore><ref name="al"/></zeroOrMore>
         <zeroOrMore><ref name="tr"/></zeroOrMore>
-      </group>
+      </interleave>
     </define>
 
     <define name="himg">
@@ -307,11 +307,15 @@
             future.
 
             mdc-jsesh: JSesh-flavored Manual de Codage (MdC).
+            unicode: Unicode text, including control characters for quadrat
+                composition. (JSesh: "Copy as Enhanced Unicode V12 Text")
           </ann:documentation>
           <choice>
             <value>mdc-jsesh</value>
+            <value>unicode</value>
           </choice>
         </attribute>
+        <ref name="text-attrs"/>
         <text/>
       </element>
     </define>

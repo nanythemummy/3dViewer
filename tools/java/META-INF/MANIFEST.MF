@@ -1,2 +1,2 @@
 Main-Class: edu.berkeley._3dcoffins.BuildSite
-Class-Path: saxon-he-12.3.jar lib/xmlresolver-5.2.0.jar
+Class-Path: ../vendor/saxon-he-12.3/saxon-he-12.3.jar ../vendor/xmlresolver-5.2.0/xmlresolver-5.2.0.jar ../vendor/xmlresolver-5.2.0/xmlresolver-5.2.0-data.jar
